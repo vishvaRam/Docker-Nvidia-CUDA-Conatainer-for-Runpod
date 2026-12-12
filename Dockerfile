@@ -1,9 +1,9 @@
 # ============================================================
-# NVIDIA CUDA 13.2 + CUDNN DEVEL
+# NVIDIA CUDA 13.4 + CUDNN DEVEL
 # RunPod Development Environment
 # ============================================================
 
-FROM vishva123/nvidia-cuda-13.2-cudnn-devel-ubuntu24.04-python-3.12
+FROM vishva123/nvidia-cuda-13.4-cudnn-devel-ubuntu26.04-python-3.14:latest
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
