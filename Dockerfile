@@ -161,7 +161,7 @@ RUN curl -fsSL \
 
 RUN mkdir -p \
     /workspace \
-    /workspace/.cache/huggingface \
+    # /workspace/.cache/huggingface \
     /var/log \
     /var/run/sshd
 
