@@ -1,9 +1,9 @@
 # ============================================================
-# NVIDIA PYTORCH 2.15 + CUDA 13.2 + CUDNN DEVEL
+# NVIDIA PYTORCH 2.16 + CUDA 13.2 + CUDNN DEVEL
 # RunPod Development Environment
 # ============================================================
 
-FROM pytorch/pytorch:2.15.0-cuda13.2-cudnn9-devel
+FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-devel
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -121,53 +121,10 @@ RUN python -m pip install --upgrade pip setuptools wheel && \
     uv
 
 # ============================================================
-# INSTALL FLASH-ATTN
-# ============================================================
-
-RUN MAX_JOBS=2 pip install \
-    https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.5.0/flash_attn-2.8.3+cu132torch2.15-cp312-cp312-linux_x86_64.whl \
-    --no-build-isolation
-
-# ============================================================
-# INSTALL RUNPOD WELD
-# ============================================================
-
-RUN VERSION=$(curl -fsSL \
-        https://api.github.com/repos/kodxana/Runpod-Weld/releases/latest \
-        | jq -r '.tag_name | sub("^v"; "")') \
-    && test -n "$VERSION" \
-    && BASE="https://github.com/kodxana/Runpod-Weld/releases/download/v${VERSION}" \
-    && curl -fL "${BASE}/rpweld_${VERSION}_amd64.deb" \
-        -o "/tmp/rpweld_${VERSION}_amd64.deb" \
-    && curl -fL "${BASE}/SHA256SUMS" \
-        -o /tmp/SHA256SUMS \
-    && cd /tmp \
-    && sha256sum -c --ignore-missing SHA256SUMS \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends \
-        "./rpweld_${VERSION}_amd64.deb" \
-    && rpweld --version \
-    && rm -f "/tmp/rpweld_${VERSION}_amd64.deb" \
-        /tmp/SHA256SUMS \
-    && rm -rf /var/lib/apt/lists/*
-
-# ============================================================
-# INSTALL RUNPOD FILE UPLOADER
-# ============================================================
-
-RUN curl -fsSL \
-    https://github.com/kodxana/RunPod-FilleUploader/raw/main/scripts/installer.sh \
-    -o /tmp/runpod-uploader-installer.sh \
-    && chmod +x /tmp/runpod-uploader-installer.sh \
-    && /bin/bash /tmp/runpod-uploader-installer.sh \
-    && command -v runpod-uploader \
-    && rm -f /tmp/runpod-uploader-installer.sh
-
-# ============================================================
 # EXPOSE RUNPOD PORTS
 # ============================================================
 
-EXPOSE 22 80 8888 2999
+EXPOSE 22 80 8888
 
 # ============================================================
 # ENTRYPOINT

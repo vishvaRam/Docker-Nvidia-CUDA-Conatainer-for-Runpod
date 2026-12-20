@@ -167,7 +167,7 @@ echo "------------------------------------------------------------"
 
 for cmd in \
     git curl wget sshd nginx tmux htop tree \
-    unzip rsync jq ss lsof rpweld runpod-uploader; do
+    unzip rsync jq ss lsof; do
 
     if command -v "$cmd" >/dev/null 2>&1; then
         echo "[OK] $cmd: $(command -v "$cmd")"
@@ -252,35 +252,6 @@ nginx
 echo "[OK] NGINX started"
 
 # ------------------------------------------------------------
-# RUNPOD FILE UPLOADER
-# ------------------------------------------------------------
-
-echo ""
-echo "--- Starting RunPod File Uploader ---"
-
-if command -v runpod-uploader >/dev/null 2>&1; then
-
-    runpod-uploader > /dev/null 2>&1 &
-
-    UPLOADER_PID=$!
-
-    sleep 2
-
-    if kill -0 "$UPLOADER_PID" 2>/dev/null; then
-        echo "[OK] RunPod File Uploader started"
-        echo "[INFO] PID: $UPLOADER_PID"
-        echo "[INFO] Expected port: 2999"
-    else
-        echo "[ERROR] File Uploader exited during startup"
-    fi
-
-else
-
-    echo "[ERROR] runpod-uploader not installed"
-
-fi
-
-# ------------------------------------------------------------
 # PORT INFORMATION
 # ------------------------------------------------------------
 
@@ -300,7 +271,6 @@ echo "============================================================"
 
 echo "[INFO] Workspace: /workspace"
 echo "[INFO] Jupyter port: 8888"
-echo "[INFO] Uploader port: 2999"
 echo "[INFO] SSH port: 22"
 
 exec jupyter lab \
