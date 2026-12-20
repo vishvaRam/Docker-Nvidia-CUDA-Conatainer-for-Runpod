@@ -1,9 +1,9 @@
 # ============================================================
-# NVIDIA PYTORCH 2.16 + CUDA 13.2 + CUDNN DEVEL
+# NVIDIA PYTORCH 2.16 + CUDA 13.4 + CUDNN DEVEL
 # RunPod Development Environment
 # ============================================================
 
-FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-devel
+FROM pytorch/pytorch:2.16.0-cuda13.4-cudnn9-devel
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
